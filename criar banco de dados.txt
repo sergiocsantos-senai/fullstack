@@ -1,0 +1,62 @@
+//criar banco de dados
+create database loja
+
+//criar tabela
+create table usuarios(
+
+id_usuario int(11) not null auto_increment primary key,
+nome varchar(80) not null,
+email varchar(100) not null,
+senha varchar(255) not null,
+contato varchar(20) not null,
+genero char(1) not null,
+ativo boolean default 1,
+criado_em timestamp null DEFAULT CURRENT_TIMESTAMP(),
+atualizado_em timestamp null DEFAULT CURRENT_TIMESTAMP()
+on update current_timestamp()
+
+)
+
+//tabela produtos
+create table produtos(
+
+id_produto int(11) not null auto_increment primary key,
+nome varchar(500) not null,
+descrição varchar(2000) not null,
+preco double(11,2) not null,
+criado_em timestamp null default current_timestamp(),
+atualizado_em timestamp null default current_timestamp()
+on update current_timestamp()
+
+)
+
+//tabela clientes
+create table clientes(
+
+id_cliente int(11) not null auto_increment primary key,
+nome varchar(80) not null,
+email varchar(100) not null,
+contato varchar(20) not null,
+ativo boolean default 1,
+criado_em timestamp null default current_timestamp(),
+atualizado_em timestamp null default current_timestamp()
+on update current_timestamp()
+
+)
+
+//tabela fornecedores
+create table fornecedores(
+
+id_fornecedor int(11) not null auto_increment primary key,
+nome varchar(100) not null,
+empresa varchar(100) not null,
+email varchar(100) not null,
+telefone varchar(20) not null,
+cidade varchar(80) not null,
+estado varchar(80) not null,
+ativo boolean default 1,
+criado_em timestamp null default current_timestamp(),
+atualizado_em timestamp null default current_timestamp()
+on update current_timestamp()
+
+)
